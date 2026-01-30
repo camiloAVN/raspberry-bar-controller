@@ -1,0 +1,23 @@
+# Servicio systemd para Bar Automatizado
+# Para instalar:
+# 1. sudo cp bar-controller.service /etc/systemd/system/
+# 2. sudo systemctl daemon-reload
+# 3. sudo systemctl enable bar-controller.service
+# 4. sudo systemctl start bar-controller.service
+
+[Unit]
+Description=Bar Automatizado Controller
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/raspberry-bar-controller
+ExecStart=/usr/bin/python3 /home/pi/raspberry-bar-controller/main.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
